@@ -1,0 +1,99 @@
+import { useCallback, useState } from "react";
+import { Pressable, SectionList, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { router, useFocusEffect } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
+import { listRecent, monthTotals, type MonthTotals, type StoredTransaction } from "@/db/transactions";
+import { TransactionRow } from "@/components/TransactionRow";
+import { localDate, localYesterday, rupees } from "@/lib/format";
+import { colors, type } from "@/lib/theme";
+import { te, teluguDay } from "@/i18n/te";
+
+const RECENT_DAYS = 7;
+
+export default function Home() {
+  const db = useSQLiteContext();
+  const [totals, setTotals] = useState<MonthTotals>({ spent: 0, received: 0 });
+  const [sections, setSections] = useState<{ title: string; data: StoredTransaction[] }[]>([]);
+  const today = localDate();
+
+  // Reload whenever the screen comes back into view (e.g. after saving on the record screen).
+  useFocusEffect(
+    useCallback(() => {
+      const since = new Date();
+      since.setDate(since.getDate() - (RECENT_DAYS - 1));
+      const yesterday = localYesterday();
+      Promise.all([monthTotals(db, today.slice(0, 7)), listRecent(db, localDate(since))]).then(([t, rows]) => {
+        setTotals(t);
+        const byDay = new Map<string, StoredTransaction[]>();
+        for (const r of rows) byDay.set(r.date, [...(byDay.get(r.date) ?? []), r]);
+        setSections([...byDay].map(([date, data]) => ({ title: teluguDay(date, today, yesterday), data })));
+      });
+    }, [db, today]),
+  );
+
+  return (
+    <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
+      <Text style={styles.title}>{te.appTitle}</Text>
+
+      <View style={styles.summary}>
+        <Text style={styles.summaryLabel}>{te.thisMonthSpent}</Text>
+        <Text style={styles.summaryAmount}>{rupees(totals.spent)}</Text>
+        {totals.received > 0 && (
+          <Text style={styles.received}>
+            {te.thisMonthReceived}: {rupees(totals.received)}
+          </Text>
+        )}
+      </View>
+
+      <SectionList
+        style={styles.list}
+        contentContainerStyle={{ paddingBottom: 24, gap: 10 }}
+        sections={sections}
+        keyExtractor={(t) => t.id}
+        renderSectionHeader={({ section }) => <Text style={styles.day}>{section.title}</Text>}
+        renderItem={({ item }) => <TransactionRow tx={item} />}
+        ListEmptyComponent={<Text style={styles.empty}>{te.nothingToday}</Text>}
+        stickySectionHeadersEnabled={false}
+      />
+
+      <View style={styles.micArea}>
+        <Pressable
+          onPress={() => router.push("/record")}
+          accessibilityRole="button"
+          accessibilityLabel={te.tapToSpeak}
+          style={({ pressed }) => [styles.mic, pressed && { transform: [{ scale: 0.96 }] }]}
+        >
+          <Text style={styles.micIcon}>🎤</Text>
+        </Pressable>
+        <Text style={styles.micLabel}>{te.tapToSpeak}</Text>
+        <Text style={styles.hint}>{te.exampleHint}</Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg, paddingHorizontal: 16 },
+  title: { fontSize: type.title, fontWeight: "700", color: colors.ink, marginTop: 8 },
+  summary: { backgroundColor: colors.brand, borderRadius: 20, padding: 20, marginTop: 16 },
+  summaryLabel: { color: "#FFE9D6", fontSize: type.body },
+  summaryAmount: { color: "#fff", fontSize: type.hero, fontWeight: "800", marginTop: 4 },
+  received: { color: "#FFE9D6", fontSize: type.small, marginTop: 8 },
+  list: { flex: 1, marginTop: 12 },
+  day: { fontSize: type.small, color: colors.muted, fontWeight: "700", marginTop: 8 },
+  empty: { fontSize: type.body, color: colors.muted, textAlign: "center", marginTop: 32 },
+  micArea: { alignItems: "center", paddingVertical: 12 },
+  mic: {
+    width: 104,
+    height: 104,
+    borderRadius: 52,
+    backgroundColor: colors.brand,
+    alignItems: "center",
+    justifyContent: "center",
+    elevation: 6,
+  },
+  micIcon: { fontSize: 44 },
+  micLabel: { fontSize: type.body, fontWeight: "700", color: colors.ink, marginTop: 10 },
+  hint: { fontSize: type.small, color: colors.muted, marginTop: 4 },
+});

@@ -1,10 +1,17 @@
 {
   "name": "native-voice-ledger",
   "private": true,
-  "workspaces": ["shared", "worker"],
+  "workspaces": [
+    "shared",
+    "worker",
+    "app"
+  ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "eval": "npm run eval -w worker --"
+  },
+  "overrides": {
+    "react": "19.3.0"
   }
 }

@@ -5,7 +5,7 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    "PARSER": "anthropic:claude-haiku-5-5",
+    "PARSER": "openai:gpt-4o-mini",
     "DAILY_LIMIT": "40"
   },
   // Real id gets filled in at deploy time (`wrangler kv namespace create QUOTA`). Local dev simulates KV.
