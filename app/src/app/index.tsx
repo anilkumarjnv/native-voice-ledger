@@ -16,6 +16,7 @@ export default function Home() {
   const [totals, setTotals] = useState<MonthTotals>({ spent: 0, received: 0 });
   const [sections, setSections] = useState<{ title: string; data: StoredTransaction[] }[]>([]);
   const today = localDate();
+  const left = totals.received - totals.spent;
 
   // Reload whenever the screen comes back into view (e.g. after saving on the record screen).
   useFocusEffect(
@@ -37,12 +38,27 @@ export default function Home() {
       <Text style={styles.title}>{te.appTitle}</Text>
 
       <View style={styles.summary}>
-        <Text style={styles.summaryLabel}>{te.thisMonthSpent}</Text>
-        <Text style={styles.summaryAmount}>{rupees(totals.spent)}</Text>
-        {totals.received > 0 && (
-          <Text style={styles.received}>
-            {te.thisMonthReceived}: {rupees(totals.received)}
-          </Text>
+        {totals.received > 0 ? (
+          <>
+            <Text style={styles.summaryLabel}>{left >= 0 ? te.leftThisMonth : te.overspent}</Text>
+            <Text style={styles.summaryAmount}>{rupees(Math.abs(left))}</Text>
+            <View style={styles.split}>
+              <View>
+                <Text style={styles.splitLabel}>{te.received}</Text>
+                <Text style={styles.splitValue}>{rupees(totals.received)}</Text>
+              </View>
+              <View style={{ alignItems: "flex-end" }}>
+                <Text style={styles.splitLabel}>{te.spent}</Text>
+                <Text style={styles.splitValue}>{rupees(totals.spent)}</Text>
+              </View>
+            </View>
+          </>
+        ) : (
+          <>
+            <Text style={styles.summaryLabel}>{te.thisMonthSpent}</Text>
+            <Text style={styles.summaryAmount}>{rupees(totals.spent)}</Text>
+            <Text style={styles.received}>{te.incomeHint}</Text>
+          </>
         )}
       </View>
 
@@ -80,6 +96,16 @@ const styles = StyleSheet.create({
   summaryLabel: { color: "#FFE9D6", fontSize: type.body },
   summaryAmount: { color: "#fff", fontSize: type.hero, fontWeight: "800", marginTop: 4 },
   received: { color: "#FFE9D6", fontSize: type.small, marginTop: 8 },
+  split: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 14,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(255,255,255,0.3)",
+  },
+  splitLabel: { color: "#FFE9D6", fontSize: type.small },
+  splitValue: { color: "#fff", fontSize: type.body, fontWeight: "700", marginTop: 2 },
   list: { flex: 1, marginTop: 12 },
   day: { fontSize: type.small, color: colors.muted, fontWeight: "700", marginTop: 8 },
   empty: { fontSize: type.body, color: colors.muted, textAlign: "center", marginTop: 32 },

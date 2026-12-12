@@ -6,6 +6,10 @@ export const te = {
   appTitle: "ఇంటి ఖర్చులు", // Home expenses
   thisMonthSpent: "ఈ నెల ఖర్చు", // Spent this month
   thisMonthReceived: "ఈ నెల వచ్చింది", // Received this month
+  leftThisMonth: "ఈ నెల మిగిలింది", // Left this month
+  overspent: "వచ్చిన దానికంటే ఎక్కువ ఖర్చు", // Spent more than received
+  spent: "ఖర్చు", // Spent
+  incomeHint: "డబ్బులు వచ్చినప్పుడు కూడా చెప్పండి: \"ఆయన 20000 ఇచ్చారు\"", // Also say when money comes in
   today: "ఈరోజు", // Today
   yesterday: "నిన్న", // Yesterday
   nothingToday: "ఈరోజు ఇంకా ఏమీ రాయలేదు", // Nothing written today yet

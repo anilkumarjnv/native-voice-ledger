@@ -2,38 +2,452 @@
   "today": "2026-12-12",
   "note": "Typed stand-ins for what on-device speech recognition returns. Replace/extend with Amma's real notes. 'cats' lists every acceptable category for an ambiguous item.",
   "cases": [
-    { "id": "milk-simple", "text": "పాలకు 60 రూపాయలు ఇచ్చాను", "expect": [{ "amount": 60, "cats": ["milk"] }] },
-    { "id": "veg-simple", "text": "కూరగాయలు 250 రూపాయలు", "expect": [{ "amount": 250, "cats": ["vegetables_fruits"] }] },
-    { "id": "maid-words", "text": "పనిమనిషికి జీతం మూడు వేలు ఇచ్చాను", "expect": [{ "amount": 3000, "cats": ["house_help"] }] },
-    { "id": "auto-yesterday", "text": "నిన్న ఆటోకి 80 రూపాయలు", "expect": [{ "amount": 80, "cats": ["transport"], "date": "2026-12-11" }] },
-    { "id": "current-bill", "text": "కరెంట్ బిల్లు 1450 కట్టాను", "expect": [{ "amount": 1450, "cats": ["bills"] }] },
-    { "id": "gas", "text": "గ్యాస్ సిలిండర్ 905", "expect": [{ "amount": 905, "cats": ["bills"] }] },
-    { "id": "three-items", "text": "పాలు 60, కూరగాయలు 200, ఆటో 50", "expect": [
-      { "amount": 60, "cats": ["milk"] }, { "amount": 200, "cats": ["vegetables_fruits"] }, { "amount": 50, "cats": ["transport"] }] },
-    { "id": "medicines", "text": "మెడికల్ షాప్ లో మందులకి 340 రూపాయలు", "expect": [{ "amount": 340, "cats": ["medical"] }] },
-    { "id": "kirana-words", "text": "కిరాణా సామాన్లు రెండు వేల ఐదు వందలు", "expect": [{ "amount": 2500, "cats": ["groceries"] }] },
-    { "id": "son-sent", "text": "అబ్బాయి 10000 పంపించాడు", "expect": [{ "amount": 10000, "cats": ["income"], "type": "income" }] },
-    { "id": "hundi", "text": "గుడిలో హుండీలో 101 వేశాను", "expect": [{ "amount": 101, "cats": ["pooja_festival"] }] },
-    { "id": "wedding-gift", "text": "పెళ్లికి 1000 రూపాయలు చదివించాను", "expect": [{ "amount": 1000, "cats": ["functions_gifts"] }] },
-    { "id": "clothes-monna", "text": "మొన్న బట్టలు కొన్నాను 1800", "expect": [{ "amount": 1800, "cats": ["clothes"], "date": "2026-12-10" }] },
-    { "id": "recharge", "text": "ఫోన్ రీఛార్జ్ 299", "expect": [{ "amount": 299, "cats": ["bills"] }] },
-    { "id": "bus", "text": "బస్ టికెట్ 45 రూపాయలు", "expect": [{ "amount": 45, "cats": ["transport"] }] },
-    { "id": "rent-words", "text": "ఇంటి అద్దె పదిహేను వేలు కట్టాను", "expect": [{ "amount": 15000, "cats": ["rent"] }] },
-    { "id": "fruits-flowers", "text": "పండ్లు 150, పూలు 40", "expect": [
-      { "amount": 150, "cats": ["vegetables_fruits"] }, { "amount": 40, "cats": ["pooja_festival", "other"] }] },
-    { "id": "tuition", "text": "ట్యూషన్ ఫీజు 2000 కట్టాను", "expect": [{ "amount": 2000, "cats": ["education"] }] },
-    { "id": "hotel-tiffin", "text": "బయట హోటల్ లో టిఫిన్ 120", "expect": [{ "amount": 120, "cats": ["eating_out"] }] },
-    { "id": "petrol", "text": "పెట్రోల్ 500", "expect": [{ "amount": 500, "cats": ["transport"] }] },
-    { "id": "milk-monthly", "text": "పాల బిల్లు నెలకి 1800 ఇచ్చాను", "expect": [{ "amount": 1800, "cats": ["milk"] }] },
-    { "id": "mixed-english", "text": "doctor fees 500 ఇచ్చాను", "expect": [{ "amount": 500, "cats": ["medical"] }] },
-    { "id": "nothing-spent", "text": "ఈరోజు ఏమీ ఖర్చు పెట్టలేదు", "expect": [] },
-    { "id": "water-can", "text": "నీళ్ల క్యాన్ 30 రూపాయలు", "expect": [{ "amount": 30, "cats": ["groceries", "bills"] }] },
-    { "id": "veg-words", "text": "కూరగాయలకి నూట యాభై", "expect": [{ "amount": 150, "cats": ["vegetables_fruits"] }] },
-    { "id": "two-items", "text": "అమ్మకి మందులు 650, ఆటో 100", "expect": [
-      { "amount": 650, "cats": ["medical"] }, { "amount": 100, "cats": ["transport"] }] },
-    { "id": "rent-received", "text": "అద్దె వచ్చింది 8000", "expect": [{ "amount": 8000, "cats": ["income"], "type": "income" }] },
-    { "id": "rice-bag", "text": "బియ్యం బస్తా 1350", "expect": [{ "amount": 1350, "cats": ["groceries"] }] },
-    { "id": "maid-advance-yesterday", "text": "నిన్న పనిమనిషికి 500 అడ్వాన్స్ ఇచ్చాను", "expect": [{ "amount": 500, "cats": ["house_help"], "date": "2026-12-11" }] },
-    { "id": "no-amount", "text": "కూరగాయలు కొన్నాను", "expect": [] }
+    {
+      "id": "milk-simple",
+      "text": "పాలకు 60 రూపాయలు ఇచ్చాను",
+      "expect": [
+        {
+          "amount": 60,
+          "cats": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veg-simple",
+      "text": "కూరగాయలు 250 రూపాయలు",
+      "expect": [
+        {
+          "amount": 250,
+          "cats": [
+            "vegetables_fruits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maid-words",
+      "text": "పనిమనిషికి జీతం మూడు వేలు ఇచ్చాను",
+      "expect": [
+        {
+          "amount": 3000,
+          "cats": [
+            "house_help"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auto-yesterday",
+      "text": "నిన్న ఆటోకి 80 రూపాయలు",
+      "expect": [
+        {
+          "amount": 80,
+          "cats": [
+            "transport"
+          ],
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "current-bill",
+      "text": "కరెంట్ బిల్లు 1450 కట్టాను",
+      "expect": [
+        {
+          "amount": 1450,
+          "cats": [
+            "bills"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "text": "గ్యాస్ సిలిండర్ 905",
+      "expect": [
+        {
+          "amount": 905,
+          "cats": [
+            "bills"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-items",
+      "text": "పాలు 60, కూరగాయలు 200, ఆటో 50",
+      "expect": [
+        {
+          "amount": 60,
+          "cats": [
+            "milk"
+          ]
+        },
+        {
+          "amount": 200,
+          "cats": [
+            "vegetables_fruits"
+          ]
+        },
+        {
+          "amount": 50,
+          "cats": [
+            "transport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicines",
+      "text": "మెడికల్ షాప్ లో మందులకి 340 రూపాయలు",
+      "expect": [
+        {
+          "amount": 340,
+          "cats": [
+            "medical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kirana-words",
+      "text": "కిరాణా సామాన్లు రెండు వేల ఐదు వందలు",
+      "expect": [
+        {
+          "amount": 2500,
+          "cats": [
+            "groceries"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "son-sent",
+      "text": "అబ్బాయి 10000 పంపించాడు",
+      "expect": [
+        {
+          "amount": 10000,
+          "cats": [
+            "income"
+          ],
+          "type": "income"
+        }
+      ]
+    },
+    {
+      "id": "hundi",
+      "text": "గుడిలో హుండీలో 101 వేశాను",
+      "expect": [
+        {
+          "amount": 101,
+          "cats": [
+            "pooja_festival"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wedding-gift",
+      "text": "పెళ్లికి 1000 రూపాయలు చదివించాను",
+      "expect": [
+        {
+          "amount": 1000,
+          "cats": [
+            "functions_gifts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clothes-monna",
+      "text": "మొన్న బట్టలు కొన్నాను 1800",
+      "expect": [
+        {
+          "amount": 1800,
+          "cats": [
+            "clothes"
+          ],
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "recharge",
+      "text": "ఫోన్ రీఛార్జ్ 299",
+      "expect": [
+        {
+          "amount": 299,
+          "cats": [
+            "bills"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus",
+      "text": "బస్ టికెట్ 45 రూపాయలు",
+      "expect": [
+        {
+          "amount": 45,
+          "cats": [
+            "transport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rent-words",
+      "text": "ఇంటి అద్దె పదిహేను వేలు కట్టాను",
+      "expect": [
+        {
+          "amount": 15000,
+          "cats": [
+            "rent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fruits-flowers",
+      "text": "పండ్లు 150, పూలు 40",
+      "expect": [
+        {
+          "amount": 150,
+          "cats": [
+            "vegetables_fruits"
+          ]
+        },
+        {
+          "amount": 40,
+          "cats": [
+            "pooja_festival",
+            "other"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuition",
+      "text": "ట్యూషన్ ఫీజు 2000 కట్టాను",
+      "expect": [
+        {
+          "amount": 2000,
+          "cats": [
+            "education"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hotel-tiffin",
+      "text": "బయట హోటల్ లో టిఫిన్ 120",
+      "expect": [
+        {
+          "amount": 120,
+          "cats": [
+            "eating_out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "petrol",
+      "text": "పెట్రోల్ 500",
+      "expect": [
+        {
+          "amount": 500,
+          "cats": [
+            "transport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milk-monthly",
+      "text": "పాల బిల్లు నెలకి 1800 ఇచ్చాను",
+      "expect": [
+        {
+          "amount": 1800,
+          "cats": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed-english",
+      "text": "doctor fees 500 ఇచ్చాను",
+      "expect": [
+        {
+          "amount": 500,
+          "cats": [
+            "medical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nothing-spent",
+      "text": "ఈరోజు ఏమీ ఖర్చు పెట్టలేదు",
+      "expect": []
+    },
+    {
+      "id": "water-can",
+      "text": "నీళ్ల క్యాన్ 30 రూపాయలు",
+      "expect": [
+        {
+          "amount": 30,
+          "cats": [
+            "groceries",
+            "bills"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veg-words",
+      "text": "కూరగాయలకి నూట యాభై",
+      "expect": [
+        {
+          "amount": 150,
+          "cats": [
+            "vegetables_fruits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-items",
+      "text": "అమ్మకి మందులు 650, ఆటో 100",
+      "expect": [
+        {
+          "amount": 650,
+          "cats": [
+            "medical"
+          ]
+        },
+        {
+          "amount": 100,
+          "cats": [
+            "transport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rent-received",
+      "text": "అద్దె వచ్చింది 8000",
+      "expect": [
+        {
+          "amount": 8000,
+          "cats": [
+            "income"
+          ],
+          "type": "income"
+        }
+      ]
+    },
+    {
+      "id": "rice-bag",
+      "text": "బియ్యం బస్తా 1350",
+      "expect": [
+        {
+          "amount": 1350,
+          "cats": [
+            "groceries"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maid-advance-yesterday",
+      "text": "నిన్న పనిమనిషికి 500 అడ్వాన్స్ ఇచ్చాను",
+      "expect": [
+        {
+          "amount": 500,
+          "cats": [
+            "house_help"
+          ],
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "no-amount",
+      "text": "కూరగాయలు కొన్నాను",
+      "expect": []
+    },
+    {
+      "id": "husband-gave",
+      "text": "ఆయన ఇంటి ఖర్చులకి 20000 ఇచ్చారు",
+      "expect": [
+        {
+          "amount": 20000,
+          "cats": [
+            "income"
+          ],
+          "type": "income"
+        }
+      ]
+    },
+    {
+      "id": "salary-came",
+      "text": "జీతం 35000 వచ్చింది",
+      "expect": [
+        {
+          "amount": 35000,
+          "cats": [
+            "income"
+          ],
+          "type": "income"
+        }
+      ]
+    },
+    {
+      "id": "pension",
+      "text": "పెన్షన్ 12000 పడింది",
+      "expect": [
+        {
+          "amount": 12000,
+          "cats": [
+            "income"
+          ],
+          "type": "income"
+        }
+      ]
+    },
+    {
+      "id": "gave-vs-got",
+      "text": "అమ్మాయి 5000 పంపించింది, పనిమనిషికి 2000 ఇచ్చాను",
+      "expect": [
+        {
+          "amount": 5000,
+          "cats": [
+            "income"
+          ],
+          "type": "income"
+        },
+        {
+          "amount": 2000,
+          "cats": [
+            "house_help"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-gave-loan",
+      "text": "పక్కింటి వాళ్ళకి 1000 అప్పు ఇచ్చాను",
+      "expect": [
+        {
+          "amount": 1000,
+          "cats": [
+            "other"
+          ]
+        }
+      ]
+    }
   ]
 }

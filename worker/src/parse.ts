@@ -53,7 +53,8 @@ The text comes from speech recognition. It is usually Telugu, may mix in English
 Rules:
 - Return one transaction per amount mentioned. "పాలు 60, కూరగాయలు 200" is two transactions.
 - amount: a number in rupees. Convert number words, e.g. "మూడు వేలు" = 3000, "రెండు వేల ఐదు వందలు" = 2500, "నూట యాభై" = 150, "పదిహేను వేలు" = 15000.
-- type: "income" when money was received (children sent money, rent received, pension). Otherwise "expense".
+- type: "income" when money came to the speaker: household money given to them, salary, pension, children sent money, rent received, interest. Otherwise "expense".
+  Watch the verb: ఇచ్చారు / ఇచ్చాడు / పంపించారు / వచ్చింది (someone gave me / it came in) = income; ఇచ్చాను / కట్టాను / పెట్టాను (I gave / I paid / I spent) = expense.
 - category: exactly one of the keys below. Income always uses "income".
 ${categoryList}
 - item: a short name for what it was, in the same language and script the speaker used (e.g. "పాలు", "ఆటో", "కరెంట్ బిల్లు"). Keep English words the speaker said in English as they were.
