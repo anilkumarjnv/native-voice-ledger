@@ -12,7 +12,11 @@ export const te = {
   incomeHint: "డబ్బులు వచ్చినప్పుడు కూడా చెప్పండి: \"ఆయన 20000 ఇచ్చారు\"", // Also say when money comes in
   today: "ఈరోజు", // Today
   yesterday: "నిన్న", // Yesterday
-  nothingToday: "ఈరోజు ఇంకా ఏమీ రాయలేదు", // Nothing written today yet
+  tabExpenses: "ఖర్చులు", // Expenses
+  tabIncome: "ఆదాయం", // Income
+  noExpensesYet: "ఈ వారం ఇంకా ఏ ఖర్చూ రాయలేదు", // No expenses written this week
+  noIncomeYet: "ఈ నెల వచ్చిన డబ్బులు ఇంకా రాయలేదు", // No income written this month
+  fromWhom: "ఎవరి నుంచి ఎంత వచ్చింది", // How much came from whom
   tapToSpeak: "నొక్కి చెప్పండి", // Tap and speak
   exampleHint: "ఉదా: పాలు 60, కూరగాయలు 200", // e.g. milk 60, vegetables 200
   listening: "వింటున్నాను…", // Listening…

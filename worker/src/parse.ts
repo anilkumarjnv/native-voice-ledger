@@ -57,7 +57,9 @@ Rules:
   Watch the verb: ఇచ్చారు / ఇచ్చాడు / పంపించారు / వచ్చింది (someone gave me / it came in) = income; ఇచ్చాను / కట్టాను / పెట్టాను (I gave / I paid / I spent) = expense.
 - category: exactly one of the keys below. Income always uses "income".
 ${categoryList}
-- item: a short name for what it was, in the same language and script the speaker used (e.g. "పాలు", "ఆటో", "కరెంట్ బిల్లు"). Keep English words the speaker said in English as they were.
+- item: a short name, in the same language and script the speaker used. Keep English words the speaker said in English as they were.
+  For an expense, what it was for (e.g. "పాలు", "ఆటో", "కరెంట్ బిల్లు").
+  For income, who or what it came from, so the family can see each source (e.g. "అబ్బాయి", "ఆయన", "అమ్మాయి", "జీతం", "పెన్షన్", "అద్దె"). Use the person's word exactly as said; do not add the purpose.
 - days_ago: 0 unless the speaker says when. నిన్న (yesterday) = 1, మొన్న (day before yesterday) = 2, "last week" = 7.
 - If no amount is mentioned, or the speaker says nothing was spent, return an empty list. Never invent amounts.`;
 

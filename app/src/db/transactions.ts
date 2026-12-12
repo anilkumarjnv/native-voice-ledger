@@ -1,6 +1,6 @@
 import * as Crypto from "expo-crypto";
 import type { SQLiteDatabase } from "expo-sqlite";
-import type { CategoryKey, Transaction } from "@nvl/shared";
+import type { Transaction } from "@nvl/shared";
 
 export interface StoredTransaction extends Transaction {
   id: string;
@@ -26,10 +26,30 @@ export async function insertTransactions(
 }
 
 /** Newest first: by date, then by when it was entered. */
-export function listRecent(db: SQLiteDatabase, sinceDate: string): Promise<StoredTransaction[]> {
+export function listSince(
+  db: SQLiteDatabase,
+  sinceDate: string,
+  type: Transaction["type"],
+): Promise<StoredTransaction[]> {
   return db.getAllAsync<StoredTransaction>(
-    `SELECT * FROM transactions WHERE date >= ? ORDER BY date DESC, created_at DESC`,
+    `SELECT * FROM transactions WHERE date >= ? AND type = ? ORDER BY date DESC, created_at DESC`,
     sinceDate,
+    type,
+  );
+}
+
+export interface SourceTotal {
+  item: string;
+  total: number;
+}
+
+/** This month's income per person/source, largest first. month = "YYYY-MM" */
+export function incomeBySource(db: SQLiteDatabase, month: string): Promise<SourceTotal[]> {
+  return db.getAllAsync<SourceTotal>(
+    `SELECT item, SUM(amount) AS total FROM transactions
+     WHERE type = 'income' AND substr(date, 1, 7) = ?
+     GROUP BY item ORDER BY total DESC`,
+    month,
   );
 }
 
@@ -50,4 +70,3 @@ export async function monthTotals(db: SQLiteDatabase, month: string): Promise<Mo
   return { spent: row?.spent ?? 0, received: row?.received ?? 0 };
 }
 
-export type { CategoryKey };

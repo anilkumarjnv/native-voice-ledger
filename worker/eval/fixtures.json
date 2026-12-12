@@ -132,7 +132,10 @@
           "cats": [
             "income"
           ],
-          "type": "income"
+          "type": "income",
+          "item": [
+            "అబ్బాయి"
+          ]
         }
       ]
     },
@@ -345,7 +348,10 @@
           "cats": [
             "income"
           ],
-          "type": "income"
+          "type": "income",
+          "item": [
+            "అద్దె"
+          ]
         }
       ]
     },
@@ -388,7 +394,10 @@
           "cats": [
             "income"
           ],
-          "type": "income"
+          "type": "income",
+          "item": [
+            "ఆయన"
+          ]
         }
       ]
     },
@@ -401,7 +410,10 @@
           "cats": [
             "income"
           ],
-          "type": "income"
+          "type": "income",
+          "item": [
+            "జీతం"
+          ]
         }
       ]
     },
@@ -414,7 +426,10 @@
           "cats": [
             "income"
           ],
-          "type": "income"
+          "type": "income",
+          "item": [
+            "పెన్షన్"
+          ]
         }
       ]
     },
@@ -427,7 +442,10 @@
           "cats": [
             "income"
           ],
-          "type": "income"
+          "type": "income",
+          "item": [
+            "అమ్మాయి"
+          ]
         },
         {
           "amount": 2000,
@@ -445,6 +463,32 @@
           "amount": 1000,
           "cats": [
             "other"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-sources",
+      "text": "అబ్బాయి 10000 పంపించాడు, ఆయన 15000 ఇచ్చారు",
+      "expect": [
+        {
+          "amount": 10000,
+          "cats": [
+            "income"
+          ],
+          "type": "income",
+          "item": [
+            "అబ్బాయి"
+          ]
+        },
+        {
+          "amount": 15000,
+          "cats": [
+            "income"
+          ],
+          "type": "income",
+          "item": [
+            "ఆయన"
           ]
         }
       ]

@@ -5,6 +5,8 @@ export interface Expected {
   cats: string[];
   type?: "income" | "expense";
   date?: string;
+  /** Any one of these must appear in the item, e.g. who the income came from. */
+  item?: string[];
 }
 
 export interface CaseScore {
@@ -33,6 +35,7 @@ export function scoreCase(got: Transaction[], expect: Expected[], today: string)
     if (!e.cats.includes(t.category)) problems.push(`${e.amount}: category ${t.category}, wanted ${e.cats.join("|")}`);
     const wantType = e.type ?? "expense";
     if (t.type !== wantType) problems.push(`${e.amount}: type ${t.type}, wanted ${wantType}`);
+    if (e.item && !e.item.some((w) => t.item.includes(w))) problems.push(`${e.amount}: item "${t.item}", wanted ${e.item.join("|")}`);
     const wantDate = e.date ?? today;
     if (t.date !== wantDate) problems.push(`${e.amount}: date ${t.date}, wanted ${wantDate}`);
   }
