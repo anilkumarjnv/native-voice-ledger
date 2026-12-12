@@ -8,8 +8,8 @@
     "PARSER": "openai:gpt-4o-mini",
     "DAILY_LIMIT": "40"
   },
-  // Real id gets filled in at deploy time (`wrangler kv namespace create QUOTA`). Local dev simulates KV.
-  "kv_namespaces": [{ "binding": "QUOTA", "id": "local-dev-placeholder" }]
+  // Local dev simulates this namespace; deploys use the real one.
+  "kv_namespaces": [{ "binding": "QUOTA", "id": "d4c8e2218438427dbbb852a9f4c5e738" }]
   // Secrets (never in this file): APP_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY
   // Local: worker/.dev.vars   Production: `wrangler secret put <NAME>`
 }
