@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "native-voice-ledger",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "PARSER": "anthropic:claude-haiku-5-5",
+    "DAILY_LIMIT": "40"
+  },
+  // Real id gets filled in at deploy time (`wrangler kv namespace create QUOTA`). Local dev simulates KV.
+  "kv_namespaces": [{ "binding": "QUOTA", "id": "local-dev-placeholder" }]
+  // Secrets (never in this file): APP_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY
+  // Local: worker/.dev.vars   Production: `wrangler secret put <NAME>`
+}
