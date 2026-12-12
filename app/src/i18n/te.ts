@@ -18,6 +18,7 @@ export const te = {
   noIncomeYet: "ఈ నెల వచ్చిన డబ్బులు ఇంకా రాయలేదు", // No income written this month
   fromWhom: "ఎవరి నుంచి ఎంత వచ్చింది", // How much came from whom
   tapToSpeak: "నొక్కి చెప్పండి", // Tap and speak
+  speak: "చెప్పండి", // Speak
   exampleHint: "ఉదా: పాలు 60, కూరగాయలు 200", // e.g. milk 60, vegetables 200
   listening: "వింటున్నాను…", // Listening…
   understanding: "అర్థం చేసుకుంటున్నాను…", // Understanding…
@@ -31,6 +32,17 @@ export const te = {
   cancel: "వద్దు", // Cancel
   remove: "తీసేయండి", // Remove
   received: "వచ్చింది", // Received
+  pastMonths: "నెలల లెక్కలు", // Monthly accounts
+  left: "మిగిలింది", // Left
+  overspentShort: "ఎక్కువ ఖర్చు", // Overspent
+  noMonthsYet: "ఇంకా ఏమీ రాయలేదు", // Nothing written yet
+  whereItWent: "దేనికి ఎంత ఖర్చు", // How much on what
+  allEntries: "అన్నీ", // All entries
+  back: "వెనక్కి", // Back
+  vsLastMonthMore: (amt: string) => `గత నెల కంటే ${amt} ఎక్కువ ఖర్చు`, // amt more than last month
+  vsLastMonthLess: (amt: string) => `గత నెల కంటే ${amt} తక్కువ ఖర్చు`, // amt less than last month
+  vsLastMonthSame: "గత నెలంత ఖర్చే", // Same as last month
+  soFarVsLastMonth: (day: number) => `(గత నెల 1-${day} తేదీలతో పోలిస్తే)`, // (compared with last month's 1st–day)
   noSpeech: "ఏమీ వినిపించలేదు. మళ్ళీ చెప్పండి.", // Heard nothing
   noAmount: "ఎంత ఖర్చు అయిందో వినిపించలేదు. డబ్బు మొత్తం కూడా చెప్పండి.", // Didn't hear an amount
   network: "ఇంటర్నెట్ కనెక్షన్ చూడండి. మళ్ళీ ప్రయత్నించండి.", // Check internet
@@ -44,6 +56,18 @@ const MONTHS = [
   "జనవరి", "ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "మే", "జూన్",
   "జూలై", "ఆగస్టు", "సెప్టెంబర్", "అక్టోబర్", "నవంబర్", "డిసెంబర్",
 ];
+
+/** "2026-12" -> "డిసెంబర్ 2026" */
+export function teluguMonth(month: string): string {
+  const [y, m] = month.split("-").map(Number);
+  return `${MONTHS[(m ?? 1) - 1]} ${y}`;
+}
+
+/** "2026-01" -> "2025-12" */
+export function previousMonth(month: string): string {
+  const [y = 0, m = 1] = month.split("-").map(Number);
+  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+}
 
 /** "ఈరోజు", "నిన్న", or "10 డిసెంబర్". */
 export function teluguDay(date: string, today: string, yesterday: string): string {

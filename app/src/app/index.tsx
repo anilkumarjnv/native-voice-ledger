@@ -61,7 +61,17 @@ export default function Home() {
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
-      <Text style={styles.title}>{te.appTitle}</Text>
+      <View style={styles.titleRow}>
+        <Text style={styles.title}>{te.appTitle}</Text>
+        <Pressable
+          onPress={() => router.push("/months")}
+          accessibilityRole="button"
+          hitSlop={8}
+          style={styles.monthsLink}
+        >
+          <Text style={styles.monthsLinkText}>{te.pastMonths} ›</Text>
+        </Pressable>
+      </View>
 
       <View style={styles.summary}>
         {totals.received > 0 ? (
@@ -106,7 +116,7 @@ export default function Home() {
 
       <SectionList
         style={styles.list}
-        contentContainerStyle={{ paddingBottom: 24, gap: 10 }}
+        contentContainerStyle={{ paddingBottom: 140, gap: 10 }}
         sections={tab === "expense" ? expenses : income}
         keyExtractor={(t) => t.id}
         renderSectionHeader={({ section }) => <Text style={styles.day}>{section.title}</Text>}
@@ -130,25 +140,25 @@ export default function Home() {
         }
       />
 
-      <View style={styles.micArea}>
-        <Pressable
-          onPress={() => router.push("/record")}
-          accessibilityRole="button"
-          accessibilityLabel={te.tapToSpeak}
-          style={({ pressed }) => [styles.mic, pressed && { transform: [{ scale: 0.96 }] }]}
-        >
-          <Text style={styles.micIcon}>🎤</Text>
-        </Pressable>
-        <Text style={styles.micLabel}>{te.tapToSpeak}</Text>
-        <Text style={styles.hint}>{te.exampleHint}</Text>
-      </View>
+      <Pressable
+        onPress={() => router.push("/record")}
+        accessibilityRole="button"
+        accessibilityLabel={te.tapToSpeak}
+        style={({ pressed }) => [styles.fab, pressed && { transform: [{ scale: 0.95 }] }]}
+      >
+        <Text style={styles.fabIcon}>🎤</Text>
+        <Text style={styles.fabLabel}>{te.speak}</Text>
+      </Pressable>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg, paddingHorizontal: 16 },
-  title: { fontSize: type.title, fontWeight: "700", color: colors.ink, marginTop: 8 },
+  titleRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 8 },
+  title: { fontSize: type.title, fontWeight: "700", color: colors.ink },
+  monthsLink: { backgroundColor: colors.brandSoft, borderRadius: 12, paddingHorizontal: 12, minHeight: 44, justifyContent: "center" },
+  monthsLinkText: { fontSize: type.small, color: colors.brand, fontWeight: "800" },
   summary: { backgroundColor: colors.brand, borderRadius: 20, padding: 20, marginTop: 16 },
   summaryLabel: { color: "#FFE9D6", fontSize: type.body },
   summaryAmount: { color: "#fff", fontSize: type.hero, fontWeight: "800", marginTop: 4 },
@@ -189,17 +199,19 @@ const styles = StyleSheet.create({
   sourceName: { flex: 1, fontSize: type.body, color: colors.ink, fontWeight: "600" },
   sourceAmount: { fontSize: type.body, color: colors.income, fontWeight: "700" },
   empty: { fontSize: type.body, color: colors.muted, textAlign: "center", marginTop: 32 },
-  micArea: { alignItems: "center", paddingVertical: 12 },
-  mic: {
-    width: 104,
-    height: 104,
-    borderRadius: 52,
+  // Bottom-right, within thumb reach for a right-handed grip; list scrolls underneath.
+  fab: {
+    position: "absolute",
+    right: 20,
+    bottom: 28,
+    width: 96,
+    height: 96,
+    borderRadius: 48,
     backgroundColor: colors.brand,
     alignItems: "center",
     justifyContent: "center",
-    elevation: 6,
+    elevation: 8,
   },
-  micIcon: { fontSize: 44 },
-  micLabel: { fontSize: type.body, fontWeight: "700", color: colors.ink, marginTop: 10 },
-  hint: { fontSize: type.small, color: colors.muted, marginTop: 4 },
+  fabIcon: { fontSize: 38 },
+  fabLabel: { fontSize: 14, color: "#fff", fontWeight: "800", marginTop: -2 },
 });
