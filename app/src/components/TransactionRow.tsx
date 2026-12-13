@@ -10,15 +10,23 @@ interface Props {
   onRemove?: () => void;
   /** e.g. "నిన్న": shown on the confirm screen when the entry is not for today. */
   dayLabel?: string;
+  /** Saved entries: opens the edit screen. */
+  onPress?: () => void;
 }
 
-export function TransactionRow({ tx, onRemove, dayLabel }: Props) {
+export function TransactionRow({ tx, onRemove, dayLabel, onPress }: Props) {
   const income = tx.type === "income";
   const categoryLabel = income ? te.received : CATEGORIES[tx.category].te;
   // Skip the category line when it would just repeat the item ("పాలు / పాలు").
   const subtitle = [categoryLabel === tx.item ? null : categoryLabel, dayLabel].filter(Boolean).join(" · ");
   return (
-    <View style={styles.row}>
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      accessibilityRole={onPress ? "button" : undefined}
+      accessibilityHint={onPress ? te.editEntry : undefined}
+      style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}
+    >
       <Text style={styles.emoji}>{CATEGORY_EMOJI[tx.category]}</Text>
       <View style={styles.middle}>
         <Text style={styles.item} numberOfLines={1}>{tx.item}</Text>
@@ -32,7 +40,8 @@ export function TransactionRow({ tx, onRemove, dayLabel }: Props) {
           <Text style={styles.removeText}>✕</Text>
         </Pressable>
       )}
-    </View>
+      {onPress && <Text style={styles.chevron}>›</Text>}
+    </Pressable>
   );
 }
 
@@ -56,4 +65,5 @@ const styles = StyleSheet.create({
   income: { color: colors.income },
   remove: { marginLeft: 4, padding: 6 },
   removeText: { fontSize: 22, color: colors.danger },
+  chevron: { fontSize: 28, color: colors.muted, marginLeft: -4 },
 });

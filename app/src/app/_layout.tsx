@@ -11,6 +11,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="record" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
+        <Stack.Screen name="entry/[id]" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       </Stack>
     </SQLiteProvider>
   );

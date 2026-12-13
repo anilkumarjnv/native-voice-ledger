@@ -25,6 +25,22 @@ export async function insertTransactions(
   });
 }
 
+export function getTransaction(db: SQLiteDatabase, id: string): Promise<StoredTransaction | null> {
+  return db.getFirstAsync<StoredTransaction>(`SELECT * FROM transactions WHERE id = ?`, id);
+}
+
+/** Fix a wrongly heard entry. The original transcript is kept as is. */
+export async function updateTransaction(db: SQLiteDatabase, id: string, t: Transaction): Promise<void> {
+  await db.runAsync(
+    `UPDATE transactions SET type = ?, amount = ?, category = ?, item = ?, date = ? WHERE id = ?`,
+    t.type, t.amount, t.category, t.item, t.date, id,
+  );
+}
+
+export async function deleteTransaction(db: SQLiteDatabase, id: string): Promise<void> {
+  await db.runAsync(`DELETE FROM transactions WHERE id = ?`, id);
+}
+
 /** Newest first: by date, then by when it was entered. */
 export function listSince(
   db: SQLiteDatabase,

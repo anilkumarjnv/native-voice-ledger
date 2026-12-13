@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { SectionList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useFocusEffect, useLocalSearchParams } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { CATEGORIES } from "@nvl/shared";
 import {
@@ -75,7 +75,7 @@ export default function MonthDetail() {
         stickySectionHeadersEnabled={false}
         contentContainerStyle={{ paddingBottom: 32, gap: 10 }}
         renderSectionHeader={({ section }) => <Text style={styles.heading}>{section.title}</Text>}
-        renderItem={({ item }) => <TransactionRow tx={item} />}
+        renderItem={({ item }) => <TransactionRow tx={item} onPress={() => router.push(`/entry/${item.id}`)} />}
         ListHeaderComponent={
           <View>
             <BackButton />

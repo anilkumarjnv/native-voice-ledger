@@ -31,6 +31,17 @@ export const te = {
   ok: "సరే", // OK
   cancel: "వద్దు", // Cancel
   remove: "తీసేయండి", // Remove
+  tapToFix: "తప్పుగా ఉంటే దాని మీద నొక్కి సరిచేయండి", // If something is wrong, tap it to fix
+  editEntry: "సరిచేయండి", // Fix (edit) entry
+  amount: "ఎంత", // How much
+  itemName: "దేనికి / ఎవరి నుంచి", // For what / from whom
+  category: "రకం", // Kind (category)
+  day: "ఏ రోజు", // Which day
+  deleteEntry: "ఇది తీసేయండి", // Delete this entry
+  deleteConfirm: "ఇది పూర్తిగా తీసేయాలా?", // Remove this completely?
+  yesDelete: "అవును, తీసేయండి", // Yes, remove
+  badAmount: "సరైన మొత్తం రాయండి", // Enter a valid amount
+  entryGone: "ఇది ఇప్పుడు లేదు", // This entry no longer exists
   received: "వచ్చింది", // Received
   pastMonths: "నెలల లెక్కలు", // Monthly accounts
   left: "మిగిలింది", // Left

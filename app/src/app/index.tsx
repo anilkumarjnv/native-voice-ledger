@@ -120,7 +120,7 @@ export default function Home() {
         sections={tab === "expense" ? expenses : income}
         keyExtractor={(t) => t.id}
         renderSectionHeader={({ section }) => <Text style={styles.day}>{section.title}</Text>}
-        renderItem={({ item }) => <TransactionRow tx={item} />}
+        renderItem={({ item }) => <TransactionRow tx={item} onPress={() => router.push(`/entry/${item.id}`)} />}
         stickySectionHeadersEnabled={false}
         ListHeaderComponent={
           tab === "income" && sources.length > 0 ? (
@@ -134,6 +134,9 @@ export default function Home() {
               ))}
             </View>
           ) : undefined
+        }
+        ListFooterComponent={
+          (tab === "expense" ? expenses : income).length > 0 ? <Text style={styles.fixHint}>{te.tapToFix}</Text> : undefined
         }
         ListEmptyComponent={
           <Text style={styles.empty}>{tab === "expense" ? te.noExpensesYet : te.noIncomeYet}</Text>
@@ -199,6 +202,7 @@ const styles = StyleSheet.create({
   sourceName: { flex: 1, fontSize: type.body, color: colors.ink, fontWeight: "600" },
   sourceAmount: { fontSize: type.body, color: colors.income, fontWeight: "700" },
   empty: { fontSize: type.body, color: colors.muted, textAlign: "center", marginTop: 32 },
+  fixHint: { fontSize: type.small, color: colors.muted, textAlign: "center", marginTop: 12 },
   // Bottom-right, within thumb reach for a right-handed grip; list scrolls underneath.
   fab: {
     position: "absolute",
